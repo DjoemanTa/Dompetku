@@ -1,0 +1,242 @@
+:root {
+  --kertas: #eef5f5;
+  --lembar: #fff;
+  --tinta: #10262e;
+  --pudar: #5a747c;
+  --garis: #cfdfe2;
+  --laut: #0f4c5c;
+  --masuk: #14725a;
+  --keluar: #b23a48;
+  color-scheme: light;
+}
+:root.gelap {
+  --kertas: #0c1d23;
+  --lembar: #132a32;
+  --tinta: #e5f1f2;
+  --pudar: #94b0b7;
+  --garis: #28454e;
+  --masuk: #5fd0ad;
+  --keluar: #ff919d;
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0 auto;
+  max-width: 480px;
+  padding-bottom: 80px;
+  background: var(--kertas);
+  color: var(--tinta);
+  font:
+    16px/1.45 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+header {
+  color: #fff;
+  padding: 16px 20px 20px;
+  background: linear-gradient(160deg, #0f4c5c, #1a6f8f 70%, #2b7fa8);
+  border-bottom: 6px double #9fd8d6;
+}
+header p {
+  margin: 14px 0 0;
+  opacity: 0.85;
+  font-size: 14px;
+}
+h1 {
+  margin: 0;
+  font:
+    700 42px/1.2 sans-serif-condensed,
+    system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+h2 {
+  font-size: 20px;
+  margin: 0 0 4px;
+}
+.bar,
+.bulan,
+.arus,
+.saring,
+.baris {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.bulan {
+  justify-content: flex-start;
+  margin-top: 10px;
+  font-size: 14px;
+}
+.arus p {
+  flex: 1;
+}
+.arus b {
+  display: block;
+  font-size: 19px;
+  opacity: 1;
+}
+input,
+select,
+button,
+.tombol {
+  font: inherit;
+  color: inherit;
+  background: var(--lembar);
+  border: 1px solid var(--garis);
+  border-radius: 6px;
+  padding: 10px 12px;
+  min-width: 0;
+}
+header input,
+header .teks {
+  background: transparent;
+  color: #fff;
+  border-color: #ffffff66;
+  color-scheme: dark;
+  padding: 6px 10px;
+}
+main {
+  padding: 16px 20px;
+}
+.saring > * {
+  flex: 1;
+}
+.hari {
+  margin: 20px 0 0;
+  font-size: 14px;
+  color: var(--pudar);
+  border-bottom: 2px solid var(--laut);
+  padding-bottom: 4px;
+}
+.item {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid var(--garis);
+  border-radius: 0;
+  background: transparent;
+  padding: 12px 2px;
+}
+.item small {
+  display: block;
+  color: var(--pudar);
+}
+.item span {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.masuk {
+  color: var(--masuk);
+}
+.keluar {
+  color: var(--keluar);
+}
+.utama {
+  background: var(--laut);
+  border-color: var(--laut);
+  color: #fff;
+  font-weight: 600;
+}
+.bahaya {
+  color: var(--keluar);
+}
+#baru {
+  position: sticky;
+  bottom: 72px;
+  width: 100%;
+  margin-top: 20px;
+}
+#data .utama,
+#data button,
+.tombol {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  text-align: center;
+}
+.kecil {
+  color: var(--pudar);
+  font-size: 14px;
+  margin: 4px 0 12px;
+}
+.pos {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--garis);
+}
+.pos input {
+  width: 130px;
+}
+.meter {
+  height: 8px;
+  background: var(--garis);
+  margin: 8px 0 4px;
+}
+.meter i {
+  display: block;
+  height: 100%;
+  background: #1a8c99;
+}
+.pos.lewat i {
+  background: var(--keluar);
+}
+.pos.lewat small {
+  color: var(--keluar);
+  font-weight: 600;
+}
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  max-width: 480px;
+  margin: auto;
+  display: flex;
+  background: var(--lembar);
+  border-top: 1px solid var(--garis);
+}
+nav button {
+  flex: 1;
+  border: 0;
+  border-top: 3px solid transparent;
+  border-radius: 0;
+  padding: 14px;
+}
+nav .aktif {
+  border-top-color: #1a8c99;
+  font-weight: 700;
+}
+dialog {
+  width: min(92%, 420px);
+  border: 1px solid var(--garis);
+  border-radius: 10px;
+  background: var(--kertas);
+  color: var(--tinta);
+}
+dialog::backdrop {
+  background: #06151bb0;
+}
+form label {
+  display: block;
+  margin-top: 12px;
+  font-size: 14px;
+}
+form label > * {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  font-size: 16px;
+}
+form button {
+  width: 100%;
+  margin-top: 12px;
+}
+[hidden] {
+  display: none !important;
+}

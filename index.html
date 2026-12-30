@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f4c5c" />
+    <title>Dompetku</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <strong>Dompetku</strong
+        ><button id="tema" class="teks">Ganti tema</button>
+      </div>
+      <label class="bulan">Buku bulan <input type="month" id="bulan" /></label>
+      <p>Saldo saat ini</p>
+      <h1 id="saldo">Rp0</h1>
+      <div class="arus">
+        <p>Masuk bulan ini<b id="masuk">Rp0</b></p>
+        <p>Keluar bulan ini<b id="keluar">Rp0</b></p>
+      </div>
+    </header>
+    <main>
+      <section id="catatan">
+        <div class="saring">
+          <input
+            id="cari"
+            type="search"
+            placeholder="Cari keterangan"
+            aria-label="Cari keterangan"
+          />
+          <select id="filter" aria-label="Saring kategori"></select>
+        </div>
+        <div id="daftar"></div>
+        <button id="baru" class="utama">Catat transaksi</button>
+      </section>
+      <section id="anggaran" hidden>
+        <h2>Pengeluaran dan anggaran</h2>
+        <p class="kecil">Isi batas bulanan. Kosongkan jika tidak perlu.</p>
+        <div id="pos"></div>
+      </section>
+      <section id="data" hidden>
+        <h2>Simpan datamu</h2>
+        <p class="kecil">Data hanya ada di HP ini. Cadangkan secara rutin.</p>
+        <button id="cadang" class="utama">Unduh cadangan</button>
+        <button id="csv">Unduh CSV untuk Excel</button>
+        <label class="tombol"
+          >Pulihkan dari cadangan<input
+            type="file"
+            id="pulih"
+            accept=".json"
+            hidden
+        /></label>
+      </section>
+    </main>
+    <nav>
+      <button data-tab="catatan" class="aktif">Catatan</button>
+      <button data-tab="anggaran">Anggaran</button>
+      <button data-tab="data">Data</button>
+    </nav>
+    <dialog id="dialog">
+      <form id="form" method="dialog">
+        <h2 id="judul">Catat transaksi</h2>
+        <label
+          >Jenis<select id="jenis">
+            <option value="keluar">Pengeluaran</option>
+            <option value="masuk">Pemasukan</option>
+          </select></label
+        >
+        <label
+          >Jumlah (Rp)<input
+            id="jumlah"
+            type="number"
+            inputmode="numeric"
+            min="1"
+            step="1"
+            required
+        /></label>
+        <label>Kategori<select id="kategori"></select></label>
+        <label>Tanggal<input id="tanggal" type="date" required /></label>
+        <label
+          >Keterangan<input
+            id="ket"
+            maxlength="60"
+            placeholder="Contoh: makan siang"
+        /></label>
+        <button class="utama">Simpan</button>
+        <button type="button" id="batal">Batal</button>
+        <button type="button" id="hapus" class="bahaya">Hapus transaksi</button>
+      </form>
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>
